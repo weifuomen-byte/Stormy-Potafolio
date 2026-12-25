@@ -1,0 +1,581 @@
+/* ==========================================================================
+   GUNS.LOL STYLE HOME WITH SPOTIFY & 4K CRISP BLUR
+   ========================================================================== */
+
+.guns-home-root {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem 6.5rem;
+  overflow: hidden;
+}
+
+/* Background video con máxima visibilidad y nitidez */
+.guns-bg-video-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.guns-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  filter: blur(2px) brightness(0.92) contrast(1.08) saturate(1.15);
+}
+
+/* Capas sutiles para que el video resalte */
+.guns-video-blur-layer {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.guns-video-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 100%);
+}
+
+/* Click to enter overlay */
+.guns-enter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.enter-text-pulse {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  animation: enterPulse 2s infinite ease-in-out;
+}
+
+@keyframes enterPulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.98); }
+}
+
+/* Botón flotante de audio */
+.guns-volume-toggle-btn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 150;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.65);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  transition: all var(--transition-normal);
+}
+
+.guns-volume-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.06);
+}
+
+/* Card Wrapper */
+.guns-card-wrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Profile Card Monocromática estilo guns.lol */
+.guns-profile-card {
+  width: 100%;
+  max-width: 560px;
+  background: rgba(10, 10, 14, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  padding: 36px 28px 20px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.guns-profile-card:hover {
+  border-color: rgba(255, 255, 255, 0.38);
+  transform: translateY(-2px);
+}
+
+/* Avatar & Discord Headset Decoration */
+.guns-avatar-container {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.guns-avatar-wrapper {
+  position: relative;
+  width: 116px;
+  height: 116px;
+}
+
+.guns-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+  display: block;
+}
+
+.guns-avatar-decoration {
+  position: absolute;
+  top: -12%;
+  left: -12%;
+  width: 124%;
+  height: 124%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 200, 0.35));
+}
+
+.guns-status-dot-wrap {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #08080c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guns-status-dot {
+  width: 14px;
+  height: 14px;
+  background-color: #23a55a;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #23a55a;
+}
+
+/* Header text con resplandor suave */
+.guns-header-row {
+  margin-bottom: 0.25rem;
+  text-align: center;
+}
+
+.guns-username {
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.5), 0 2px 10px rgba(0,0,0,0.8);
+}
+
+/* Subtítulo: Developer / Staff Manager */
+.guns-subhead-row {
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.guns-subtitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #e4e4e7;
+  letter-spacing: -0.01em;
+}
+
+/* Discord Presence Container Profesional */
+.guns-discord-presence {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.presence-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.presence-user-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.presence-online-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #23a55a;
+  box-shadow: 0 0 8px #23a55a;
+}
+
+.presence-display-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.presence-tag-pill {
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  color: #a1a1aa;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.presence-status-marquee {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sparkle-icon {
+  font-size: 0.85rem;
+}
+
+.marquee-text {
+  font-size: 0.82rem;
+  color: #a1a1aa;
+  font-family: var(--font-sans);
+}
+
+/* SPOTIFY WIDGET DENTRO DE LA TARJETA */
+.guns-spotify-widget {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.spotify-widget-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.spotify-cover-art {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.spotify-cover-art.rotating {
+  animation: spinVinylCover 7s linear infinite;
+}
+
+@keyframes spinVinylCover {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spotify-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spotify-vinyl-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #08080c;
+  border: 2px solid #ffffff;
+  transform: translate(-50%, -50%);
+}
+
+.spotify-track-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.spotify-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spotify-track-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Ecualizador animado */
+.spotify-equalizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.spotify-equalizer span {
+  width: 2px;
+  background-color: #1db954;
+  border-radius: 1px;
+  animation: equalizerBars 1s ease-in-out infinite alternate;
+}
+
+.spotify-equalizer span:nth-child(1) { height: 6px; animation-delay: 0.1s; }
+.spotify-equalizer span:nth-child(2) { height: 12px; animation-delay: 0.3s; }
+.spotify-equalizer span:nth-child(3) { height: 8px; animation-delay: 0.2s; }
+
+@keyframes equalizerBars {
+  0% { height: 3px; }
+  100% { height: 12px; }
+}
+
+/* Controles de la canción: Play y Stop/Quitar */
+.spotify-widget-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spotify-ctrl-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.spotify-ctrl-btn.play {
+  background: #ffffff;
+  color: #000000;
+}
+
+.spotify-ctrl-btn.play:hover {
+  background: #1db954;
+  transform: scale(1.08);
+}
+
+.spotify-ctrl-btn.stop {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.spotify-ctrl-btn.stop:hover {
+  background: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+/* BARRA DE PROGRESO DE SPOTIFY */
+.spotify-progress-container {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  padding: 0 4px;
+}
+
+.spotify-track-bar {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.spotify-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 3px;
+  pointer-events: none;
+  transition: width 0.1s linear;
+}
+
+.spotify-progress-thumb {
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.spotify-seek-input {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 100%;
+  height: 18px;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+  margin: 0;
+}
+
+.spotify-time-stamps {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #a1a1aa;
+  font-family: var(--font-mono);
+  margin-top: 6px;
+}
+
+/* FILA DE REDES SOCIALES: ESTADO ORIGINAL ELEGANTE CON DEGRADADO BLANCO SUAVE */
+.guns-social-links-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .guns-social-links-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.guns-social-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 4px;
+  border-radius: var(--radius-md);
+  /* Degradado suave blanco traslúcido como el resplandor de Stormy Oficial */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Iconos originales monocromáticos limpios */
+.guns-social-btn svg {
+  color: #ffffff;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.guns-social-btn:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 100%);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px) scale(1.05);
+}
+
+.guns-social-btn:hover svg {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+}
+
+/* Letras en blanco puro #ffffff con degradado sutil */
+.social-btn-label {
+  font-size: 0.72rem;
+  font-family: var(--font-sans);
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Bottom status bar */
+.guns-card-bottom-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.78rem;
+  color: #a1a1aa;
+  font-family: var(--font-mono);
+}
+
+.guns-views-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+}
+
+.guns-sub-label {
+  font-size: 0.72rem;
+  color: #a1a1aa;
+  letter-spacing: 0.02em;
+}

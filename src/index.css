@@ -1,0 +1,768 @@
+/* ==========================================================================
+   Stormy Portfolio — Sky Blue & White Dual Theme (Dark & Light)
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg-primary: #040914;
+  --bg-secondary: #081226;
+  --bg-tertiary: #0c1a36;
+  --bg-elevated: #112244;
+  
+  --border-subtle: rgba(56, 189, 248, 0.14);
+  --border-light: rgba(56, 189, 248, 0.22);
+  --border-strong: rgba(125, 211, 252, 0.42);
+  
+  --text-primary: #ffffff;
+  --text-secondary: #bae6fd;
+  --text-muted: #7dd3fc;
+  --text-inverse: #040914;
+  
+  --accent-sky: #38bdf8;
+  --accent-sky-light: #7dd3fc;
+  --accent-white: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-spotify: #1db954;
+  
+  --badge-bg: rgba(56, 189, 248, 0.1);
+  --badge-text: #e0f2fe;
+  --badge-border: rgba(56, 189, 248, 0.28);
+  
+  --card-bg: rgba(7, 16, 36, 0.78);
+  --card-border: rgba(56, 189, 248, 0.18);
+  --card-hover-border: rgba(125, 211, 252, 0.5);
+  --card-shadow: 0 16px 36px rgba(2, 6, 23, 0.8);
+  --card-hover-shadow: 0 24px 50px rgba(2, 6, 23, 0.92), 0 0 28px rgba(56, 189, 248, 0.18);
+  
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+  --bg-primary: #f0f9ff;
+  --bg-secondary: #e0f2fe;
+  --bg-tertiary: #bae6fd;
+  --bg-elevated: #ffffff;
+  
+  --border-subtle: rgba(14, 165, 233, 0.16);
+  --border-light: rgba(14, 165, 233, 0.25);
+  --border-strong: rgba(2, 132, 199, 0.45);
+  
+  --text-primary: #0c192c;
+  --text-secondary: #1e3a5f;
+  --text-muted: #0369a1;
+  --text-inverse: #ffffff;
+  
+  --accent-sky: #0284c7;
+  --accent-sky-light: #0ea5e9;
+  --accent-white: #0284c7;
+  --accent-hover: #0ea5e9;
+  --accent-spotify: #1db954;
+  
+  --badge-bg: rgba(14, 165, 233, 0.12);
+  --badge-text: #0369a1;
+  --badge-border: rgba(14, 165, 233, 0.3);
+  
+  --card-bg: rgba(255, 255, 255, 0.86);
+  --card-border: rgba(14, 165, 233, 0.22);
+  --card-hover-border: rgba(2, 132, 199, 0.55);
+  --card-shadow: 0 12px 32px rgba(14, 165, 233, 0.12);
+  --card-hover-shadow: 0 20px 44px rgba(14, 165, 233, 0.22), 0 0 24px rgba(56, 189, 248, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Base Typography with White & Gray Contrasts */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Layout Utilities */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.section-wrapper {
+  padding: 4.5rem 0;
+}
+
+@media (max-width: 768px) {
+  .section-wrapper {
+    padding: 3rem 0;
+  }
+}
+
+/* Section Header with White Minimalist Accent Bar */
+.section-header {
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: var(--radius-full);
+  margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 2.75rem;
+  }
+}
+
+.section-desc {
+  margin-top: 0.85rem;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+}
+
+/* Badges Monocromáticos */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1px solid var(--badge-border);
+  backdrop-filter: blur(8px);
+}
+
+.badge-dark {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+/* Botones Monocromáticos Blanco & Negro */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.2);
+  border: 1px solid #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #e4e4e7;
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.35);
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border: 1px solid var(--border-light);
+  backdrop-filter: blur(12px);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--border-strong);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  color: var(--text-secondary);
+  padding: 0.6rem 1rem;
+}
+
+.btn-ghost:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.825rem;
+}
+
+/* Tarjetas Monocromáticas de Cristal */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+  position: relative;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.card:hover {
+  border-color: var(--card-hover-border);
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-4px);
+}
+
+/* Animaciones */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInScale 0.45s var(--transition-smooth) forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
+
+
+/* ==========================================================================
+   GLOBAL SKY BLUE & WHITE THEME ADAPTATIONS (DARK & LIGHT)
+   ========================================================================== */
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Títulos con brillo azul celeste */
+.mono-title-extrude,
+.section-title {
+  color: var(--text-primary) !important;
+  text-shadow: 0 4px 0 rgba(56, 189, 248, 0.25), 0 10px 28px rgba(56, 189, 248, 0.32) !important;
+}
+
+/* Tarjetas en azul oscuro o blanco hielo según el tema */
+.studio-service-card,
+.mono-skill-card,
+.mono-server-card,
+.mono-project-card,
+.card,
+.mono-trajectory-cta-box,
+.dock-pill-container,
+.cmd-modal,
+.skill-modal-card {
+  background: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+.studio-service-card:hover,
+.mono-skill-card:hover,
+.mono-server-card:hover,
+.mono-project-card:hover {
+  border-color: var(--card-hover-border) !important;
+  box-shadow: var(--card-hover-shadow) !important;
+}
+
+/* Textos secundarios y descriptivos */
+.mono-lead,
+.mono-lead-centered,
+.studio-showcase-sub,
+.mono-section-sub,
+.section-desc,
+.mono-server-desc,
+.mono-project-desc,
+.service-card-desc,
+.mono-skill-desc,
+.mono-text-block-centered {
+  color: var(--text-secondary) !important;
+}
+
+.studio-showcase-title,
+.mono-section-title,
+.service-card-title,
+.mono-skill-title,
+.mono-server-name,
+.mono-project-title,
+.channel-id,
+.mono-lead strong,
+.mono-lead-centered strong,
+.mono-text-block-centered strong {
+  color: var(--text-primary) !important;
+}
+
+/* Acentos en azul celeste */
+.service-icon-box,
+.mono-skill-icon-bubble,
+.mono-cat-pill,
+.mono-tag-badge,
+.section-tag,
+.mono-role-badge,
+.mono-web-link,
+.mono-filter-btn.active {
+  border-color: var(--border-strong) !important;
+}
+
+.mono-filter-btn.active,
+.btn-mono-white {
+  background: var(--accent-sky) !important;
+  color: #ffffff !important;
+  border-color: var(--accent-sky) !important;
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35) !important;
+}
+
+.mono-filter-btn.active:hover,
+.btn-mono-white:hover {
+  background: var(--accent-sky-light) !important;
+}
+
+.mono-timeline-spine {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.7) 0%, rgba(56, 189, 248, 0.3) 60%, rgba(56, 189, 248, 0.05) 100%) !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.45) !important;
+}
+
+.mono-pin-core {
+  background: var(--accent-sky) !important;
+  box-shadow: 0 0 14px var(--accent-sky) !important;
+}
+
+.mono-pin-halo {
+  border-color: rgba(56, 189, 248, 0.5) !important;
+}
+
+/* Aura de la skin 3D en azul celeste */
+.character-glow-aura {
+  background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0.06) 60%, transparent 80%) !important;
+}
+
+/* Dock activo en azul celeste */
+.dock-btn {
+  color: var(--text-secondary) !important;
+}
+
+.dock-btn.active,
+.dock-btn:hover {
+  color: var(--accent-sky) !important;
+}
+
+.dock-active-glow {
+  background: rgba(56, 189, 248, 0.45) !important;
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.35) !important;
+}
+
+/* Modo claro: ajustes de contraste en inputs y botones */
+[data-theme="light"] .cmd-input,
+[data-theme="light"] input,
+[data-theme="light"] textarea {
+  color: #0c192c !important;
+}
+
+[data-theme="light"] .mono-web-link {
+  background: rgba(14, 165, 233, 0.1) !important;
+  color: #0369a1 !important;
+}
+
+[data-theme="light"] .mono-web-link:hover {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .service-icon-box,
+[data-theme="light"] .service-icon-box svg {
+  color: #000000 !important;
+}
+
+[data-theme="light"] .mono-about-root,
+[data-theme="light"] .mono-trajectory-root,
+[data-theme="light"] .mono-projects-root,
+[data-theme="light"] .contact-page {
+  background-color: var(--bg-primary) !important;
+}
+
+[data-theme="light"] .service-icon-box,
+[data-theme="light"] .mono-skill-icon-bubble {
+  background: rgba(14, 165, 233, 0.14) !important;
+  border-color: rgba(14, 165, 233, 0.3) !important;
+}
+
+[data-theme="light"] .studio-showcase-section {
+  background: transparent !important;
+}
+
+[data-theme="light"] .mono-skill-icon-bubble,
+[data-theme="light"] .mono-skill-icon-bubble svg,
+[data-theme="light"] .mono-skill-arrow-btn,
+[data-theme="light"] .mono-skill-arrow-btn svg,
+[data-theme="light"] .mono-mini-chip .chip-logo svg {
+  color: #000000 !important;
+}
+
+[data-theme="light"] .mono-mini-chip {
+  color: #000000 !important;
+  background: rgba(14, 165, 233, 0.12) !important;
+  border-color: rgba(14, 165, 233, 0.28) !important;
+}
+
+[data-theme="light"] .skill-modal-title,
+[data-theme="light"] .skill-modal-tag,
+[data-theme="light"] .skill-modal-text,
+[data-theme="light"] .modal-tags-title,
+[data-theme="light"] .modal-tech-pill,
+[data-theme="light"] .modal-tech-pill svg,
+[data-theme="light"] .modal-icon-bubble,
+[data-theme="light"] .modal-icon-bubble svg,
+[data-theme="light"] .skill-modal-close-btn,
+[data-theme="light"] .skill-modal-close-btn svg {
+  color: #000000 !important;
+}
+
+[data-theme="light"] .modal-icon-bubble,
+[data-theme="light"] .modal-tech-pill,
+[data-theme="light"] .skill-modal-close-btn {
+  background: rgba(14, 165, 233, 0.12) !important;
+  border-color: rgba(14, 165, 233, 0.3) !important;
+}
+
+[data-theme="light"] .guns-profile-card {
+  background: rgba(255, 255, 255, 0.25) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 24px 60px rgba(14, 165, 233, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.35) inset !important;
+  color: #0c192c !important;
+}
+
+[data-theme="light"] .guns-username,
+[data-theme="light"] .presence-display-name,
+[data-theme="light"] .spotify-track-name,
+[data-theme="light"] .guns-social-btn,
+[data-theme="light"] .guns-views-count,
+[data-theme="light"] .guns-sub-label {
+  color: #0c192c !important;
+}
+
+[data-theme="light"] .guns-subtitle,
+[data-theme="light"] .marquee-text {
+  color: #0369a1 !important;
+}
+
+[data-theme="light"] .guns-discord-presence,
+[data-theme="light"] .guns-spotify-widget,
+[data-theme="light"] .guns-social-btn {
+  background: rgba(82, 82, 91, 0.42) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #000000 !important;
+}
+
+[data-theme="light"] .guns-discord-presence span,
+[data-theme="light"] .guns-spotify-widget span,
+[data-theme="light"] .guns-social-btn span,
+[data-theme="light"] .guns-social-btn svg,
+[data-theme="light"] .guns-discord-presence svg,
+[data-theme="light"] .guns-spotify-widget svg {
+  color: #000000 !important;
+}
+
+[data-theme="light"] .guns-social-btn:hover {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .presence-tag-pill {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #000000 !important;
+}
+
+[data-theme="light"] .dock-btn svg {
+  color: #000000 !important;
+  transition: color 0.25s ease, filter 0.25s ease, transform 0.25s ease !important;
+}
+
+[data-theme="light"] .guns-social-btn svg,
+[data-theme="light"] .spotify-ctrl-btn,
+[data-theme="light"] .spotify-ctrl-btn svg {
+  color: #000000 !important;
+  transition: color 0.25s ease, filter 0.25s ease, transform 0.25s ease !important;
+}
+
+[data-theme="light"] .guns-social-btn:hover svg,
+[data-theme="light"] .spotify-ctrl-btn:hover,
+[data-theme="light"] .spotify-ctrl-btn:hover svg,
+[data-theme="light"] .dock-btn:hover svg {
+  color: #0ea5e9 !important;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.75)) !important;
+}
+
+[data-theme="light"] .dock-btn.active {
+  background: rgba(56, 189, 248, 0.14) !important;
+}
+
+[data-theme="light"] .dock-btn.active svg {
+  color: #000000 !important;
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.55)) !important;
+}
+
+[data-theme="light"] .guns-social-btn:hover {
+  background: rgba(224, 242, 254, 0.95) !important;
+  border-color: #38bdf8 !important;
+  color: #0284c7 !important;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45) !important;
+}
+
+[data-theme="light"] .guns-profile-card,
+[data-theme="light"] .guns-profile-card h1,
+[data-theme="light"] .guns-profile-card h2,
+[data-theme="light"] .guns-views-count,
+[data-theme="light"] .guns-sub-label,
+[data-theme="light"] .spotify-time-row,
+[data-theme="light"] .spotify-time-row span {
+  color: #000000 !important;
+}
+
+[data-theme="light"] .guns-discord-presence span,
+[data-theme="light"] .guns-spotify-widget span,
+[data-theme="light"] .guns-social-btn span,
+[data-theme="light"] .guns-social-btn svg,
+[data-theme="light"] .guns-discord-presence svg,
+[data-theme="light"] .guns-spotify-widget svg {
+  color: #000000 !important;
+}
+
+/* Play / Pause: fondo blanco, icono negro normal, verde al pasar el cursor */
+[data-theme="light"] .spotify-ctrl-btn.play {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+}
+
+[data-theme="light"] .spotify-ctrl-btn.play svg {
+  color: #000000 !important;
+}
+
+[data-theme="light"] .spotify-ctrl-btn.play:hover,
+[data-theme="light"] .spotify-ctrl-btn.play:hover svg {
+  color: #22c55e !important;
+  filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.7)) !important;
+}
+
+/* Reiniciar / Stop: fondo blanco igual que pausar, cuadrado negro sólido, rojo al pasar el cursor */
+[data-theme="light"] .spotify-ctrl-btn.stop {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+}
+
+[data-theme="light"] .spotify-ctrl-btn.stop svg {
+  color: #000000 !important;
+  fill: #000000 !important;
+}
+
+[data-theme="light"] .spotify-ctrl-btn.stop:hover,
+[data-theme="light"] .spotify-ctrl-btn.stop:hover svg {
+  color: #ef4444 !important;
+  fill: #ef4444 !important;
+  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.7)) !important;
+}
+
+/* Skin 3D siempre detrás del texto en Sobre Mí */
+.about-hero-centered > h1,
+.about-hero-centered > p,
+.about-hero-centered > .mono-text-block-centered {
+  position: relative;
+  z-index: 2;
+}
+
+.about-hero-centered .skin-render-section {
+  position: relative;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes checkPulseBounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.45));
+  }
+  50% {
+    transform: translateY(-3px) scale(1.18);
+    filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.9));
+  }
+}
+
+.comisiones-check-animated,
+[data-theme="light"] .guns-discord-presence .comisiones-check-animated {
+  color: #22c55e !important;
+  animation: checkPulseBounce 1.4s ease-in-out infinite !important;
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .mono-role-badge {
+  background: rgba(14, 165, 233, 0.14) !important;
+  border-color: rgba(14, 165, 233, 0.35) !important;
+  color: #000000 !important;
+}
+
+[data-theme="light"] .mono-role-badge span,
+[data-theme="light"] .mono-role-badge svg,
+[data-theme="light"] .mono-badge-crown,
+[data-theme="light"] .mono-badge-icon {
+  color: #000000 !important;
+}
+
+[data-theme="light"] .mono-server-logo-txt {
+  color: #000000 !important;
+}
+
+[data-theme="light"] .contact-page,
+[data-theme="light"] .contact-page h1,
+[data-theme="light"] .contact-page h2,
+[data-theme="light"] .contact-page h3,
+[data-theme="light"] .contact-page p,
+[data-theme="light"] .contact-page span,
+[data-theme="light"] .contact-page label,
+[data-theme="light"] .contact-page a,
+[data-theme="light"] .contact-page svg {
+  color: #000000 !important;
+}
+
+[data-theme="light"] .contact-page .channel-icon-badge,
+[data-theme="light"] .contact-page .section-tag {
+  background: rgba(14, 165, 233, 0.14) !important;
+  border-color: rgba(14, 165, 233, 0.35) !important;
+}
+
+[data-theme="light"] .contact-page input,
+[data-theme="light"] .contact-page textarea {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(14, 165, 233, 0.35) !important;
+  color: #000000 !important;
+}
+
+[data-theme="light"] .contact-page button[type="submit"] {
+  background: #0ea5e9 !important;
+  color: #ffffff !important;
+  border-color: #0ea5e9 !important;
+}
+
+[data-theme="light"] .contact-page button[type="submit"] span,
+[data-theme="light"] .contact-page button[type="submit"] svg {
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .contact-page .form-success-state,
+[data-theme="light"] .contact-page .form-success-state h3,
+[data-theme="light"] .contact-page .form-success-state p,
+[data-theme="light"] .contact-page .form-success-state span,
+[data-theme="light"] .contact-page button:not([type="submit"]),
+[data-theme="light"] .contact-page button:not([type="submit"]) span {
+  color: #000000 !important;
+}

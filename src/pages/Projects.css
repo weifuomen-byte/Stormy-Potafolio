@@ -1,0 +1,285 @@
+/* ==========================================================================
+   DERIVAO STYLE — PROYECTOS & STORMY'S STUDIO
+   Bento Grid, Pixel/Gaming Filter Bar & Cyan Electric Badges
+   ========================================================================== */
+
+.derivao-projects-root {
+  position: relative;
+  min-height: calc(100vh - 80px);
+  padding: 3rem 0 7rem;
+  background-color: transparent;
+}
+
+.derivao-projects-container {
+  max-width: 1140px;
+}
+
+.derivao-projects-header {
+  margin-bottom: 3.5rem;
+}
+
+/* BARRA DE FILTROS ESTILO GAMING BEVEL */
+.derivao-filters-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  padding: 1.25rem 1.6rem;
+  background: rgba(11, 19, 29, 0.75);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 768px) {
+  .derivao-filters-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.filters-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #00d4ff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.filters-buttons-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #9ebdd0;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-filter-pill:hover {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: rgba(0, 212, 255, 0.35);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-filter-pill.active {
+  background: #00d4ff;
+  border-color: #00d4ff;
+  color: #04141e;
+  box-shadow: 0 4px 14px rgba(0, 212, 255, 0.4);
+}
+
+.filter-pill-icon {
+  display: flex;
+  align-items: center;
+}
+
+/* BENTO GRID DE PROYECTOS */
+.derivao-projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .derivao-projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.derivao-project-card {
+  background: rgba(11, 19, 29, 0.85);
+  border: 1px solid rgba(0, 212, 255, 0.18);
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.derivao-project-card:hover {
+  border-color: rgba(0, 212, 255, 0.5);
+  transform: translateY(-5px);
+  box-shadow: 0 26px 55px rgba(0, 0, 0, 0.9), 0 0 35px rgba(0, 212, 255, 0.15);
+}
+
+/* Banner Viewport */
+.project-banner-viewport {
+  position: relative;
+  height: 190px;
+  background: linear-gradient(135deg, #0d1b2a 0%, #060b10 100%);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-top-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+.project-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(0, 212, 255, 0.15);
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  color: #00d4ff;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.project-client-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #d1e2ec;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+}
+
+.project-banner-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #4a6c82;
+}
+
+.banner-center-icon {
+  color: #00d4ff;
+  opacity: 0.7;
+}
+
+.banner-placeholder-label {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  color: #7b9bb0;
+}
+
+/* Detalles de la tarjeta */
+.project-card-details {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-headline {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.project-summary {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #9ebdd0;
+  margin-bottom: 1.25rem;
+}
+
+.project-role-ribbon {
+  background: rgba(0, 212, 255, 0.06);
+  border-left: 2px solid #00d4ff;
+  padding: 8px 12px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 1.25rem;
+}
+
+.ribbon-title {
+  display: block;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #00d4ff;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.ribbon-text {
+  font-size: 0.85rem;
+  color: #d1e2ec;
+  line-height: 1.45;
+}
+
+.project-tags-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+}
+
+.tech-badge-chip {
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #b0c9d8;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.project-card-bottom-actions {
+  margin-top: auto;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.project-internal-note {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: #557285;
+}
+
+.studio-footer-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1.25rem 1.5rem;
+  border-radius: 16px;
+  background: rgba(11, 19, 29, 0.7);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  font-size: 0.88rem;
+  color: #8faec2;
+}
+
+.studio-footer-note svg {
+  color: #00d4ff;
+  flex-shrink: 0;
+}

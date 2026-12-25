@@ -1,0 +1,57 @@
+/* ==========================================================================
+   SKIN RENDER 3D — DETRÁS DEL TEXTO / POSICIÓN ALTA / SEGUIMIENTO DE CURSOR
+   ========================================================================== */
+
+.stevan-skin-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 560px;
+  height: 520px;
+  margin: -1.5rem auto 0;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.character-glow-aura {
+  position: absolute;
+  inset: 8% 14% 8% 14%;
+  background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0.05) 60%, transparent 80%);
+  filter: blur(48px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stevan-skin-viewport {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 48px rgba(14, 165, 233, 0.25));
+}
+
+.stevan-skin-canvas {
+  display: block;
+  width: 520px !important;
+  height: 520px !important;
+  max-width: 100%;
+  background: transparent !important;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+@media (max-width: 640px) {
+  .stevan-skin-container {
+    height: 400px;
+  }
+  .stevan-skin-canvas {
+    width: 360px !important;
+    height: 400px !important;
+  }
+}
